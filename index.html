@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorting Algorithm Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>Interactive Sorting Algorithm Visualizer</h2>
+    <div class="subtitle">Responsive DSA visualizer — works smoothly on projector, laptop, and mobile</div>
+
+    <!-- Top Algorithm & Random Generator Controls -->
+    <div class="controls">
+      <select id="algoSelect">
+        <option value="quick">Quick Sort — Pivot & Partition</option>
+        <option value="bucket">Bucket Sort — Visual Buckets</option>
+        <option value="bubble">Bubble Sort — O(n²)</option>
+        <option value="selection">Selection Sort — O(n²)</option>
+        <option value="insertion">Insertion Sort — O(n²)</option>
+        <option value="merge">Merge Sort — O(n log n)</option>
+      </select>
+
+      <button id="sortBtn" onclick="startSort()">Start Sort</button>
+      <button id="resetBtn" class="secondary" onclick="resetOriginal()">Reset Same Array</button>
+
+      <div class="control-group">
+        <label for="arraySize">Elements:</label>
+        <input type="number" id="arraySize" min="5" max="25" value="15">
+        <button id="genBtn" class="secondary" onclick="generateArray()">Randomize</button>
+      </div>
+    </div>
+
+    <!-- Custom Bar Values Input Panel -->
+    <div class="custom-panel">
+      <label for="customValues">Custom Bar Values:</label>
+      <input type="text" id="customValues" placeholder="e.g. 65, 20, 88, 12, 45, 73, 30">
+      <button id="applyCustomBtn" class="secondary" onclick="applyCustomArray()">Apply Custom Values</button>
+    </div>
+
+    <!-- Live Metrics -->
+    <div class="stats">
+      <span>Elements (n): <strong id="countBadge">15</strong></span>
+      <span>Comparisons: <strong id="compCount">0</strong></span>
+      <span>Swaps / Writes: <strong id="swapCount">0</strong></span>
+      <span>Complexity: <strong id="complexityBadge">Time: O(n log n) avg / O(n²) worst | Space: O(log n)</strong></span>
+    </div>
+
+    <!-- Live Narration Banner -->
+    <div id="stepBanner">Ready — Select an algorithm and click "Start Sort".</div>
+
+    <!-- Visualization Chart -->
+    <div id="chart"></div>
+
+    <!-- Pause / Step / Speed Bar Attached Below Chart -->
+    <div class="chart-playback">
+      <button id="pauseBtn" class="pause-btn" onclick="togglePause()" disabled>Pause</button>
+      <button id="stepBtn" class="secondary" onclick="stepOnce()" disabled>Next Step ⏭</button>
+      <div class="speed-box">
+        <label for="speed">Delay:</label>
+        <input type="range" id="speed" min="40" max="700" value="300">
+      </div>
+    </div>
+
+    <!-- Visual Buckets Container (Bucket Sort) -->
+    <div id="bucketContainer"></div>
+
+    <!-- Color Legend -->
+    <div class="legend">
+      <span><i class="dot dot-unsorted"></i>Unsorted</span>
+      <span><i class="dot dot-pivot"></i>Pivot Element</span>
+      <span><i class="dot dot-comparing"></i>Comparing</span>
+      <span><i class="dot dot-swapping"></i>Swapping / Active Bucket</span>
+      <span><i class="dot dot-sorted"></i>Locked Sorted Position</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
