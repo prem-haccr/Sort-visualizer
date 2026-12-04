@@ -1,0 +1,360 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  text-align: center;
+  padding: clamp(12px, 3vw, 24px);
+  margin: 0;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: clamp(12px, 2.8vw, 14px);
+  margin-bottom: 16px;
+}
+
+.container {
+  max-width: 940px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.controls,
+.custom-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #1e293b;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.controls label,
+.custom-panel label {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+select,
+button,
+input[type="range"],
+input[type="text"],
+input[type="number"] {
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid #334155;
+  font-size: 14px;
+}
+
+select,
+input[type="text"],
+input[type="number"] {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+  max-width: 340px;
+}
+
+input[type="number"] {
+  width: 70px;
+}
+
+button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+button.secondary {
+  background: #475569;
+}
+
+button.secondary:hover:not(:disabled) {
+  background: #334155;
+}
+
+button.pause-btn {
+  background: #d97706;
+  min-width: 115px;
+}
+
+button.pause-btn:hover:not(:disabled) {
+  background: #b45309;
+}
+
+button.pause-btn.resuming {
+  background: #16a34a;
+}
+
+button.pause-btn.resuming:hover:not(:disabled) {
+  background: #15803d;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.speed-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.speed-box input[type="range"] {
+  padding: 0;
+  width: 120px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-bottom: 10px;
+  font-size: clamp(12px, 2.8vw, 14px);
+  color: #e2e8f0;
+}
+
+.stats span strong {
+  color: #38bdf8;
+}
+
+#stepBanner {
+  margin: 0 auto 12px;
+  padding: 10px 14px;
+  background: #1e293b;
+  border-left: 4px solid #38bdf8;
+  border-radius: 4px;
+  font-size: clamp(12px, 2.8vw, 14px);
+  font-family: monospace;
+  color: #e2e8f0;
+  min-height: 38px;
+  word-break: break-word;
+}
+
+#stepBanner.paused-banner {
+  border-left-color: #f59e0b;
+  background: #292218;
+}
+
+#chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(210px, 38vh, 275px);
+  gap: clamp(3px, 0.8vw, 8px);
+  padding: 18px 10px 8px;
+  background: #1e293b;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid #334155;
+  border-bottom: none;
+  overflow: hidden;
+}
+
+.chart-playback {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  background: #162032;
+  border: 1px solid #334155;
+  border-radius: 0 0 8px 8px;
+}
+
+.bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  max-width: 44px;
+}
+
+.bar {
+  width: 100%;
+  background: #38bdf8;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.15s ease, background-color 0.15s ease;
+}
+
+.bar.comparing {
+  background: #ef4444;
+}
+
+.bar.swapping {
+  background: #f59e0b;
+}
+
+.bar.pivot {
+  background: #a855f7;
+}
+
+.bar.sorted {
+  background: #22c55e;
+}
+
+.bar-label {
+  margin-top: 6px;
+  font-size: clamp(9px, 2.2vw, 12px);
+  font-weight: 600;
+  color: #e2e8f0;
+  font-family: monospace;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+#bucketContainer {
+  display: none;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bucket-box {
+  background: #1e293b;
+  border: 2px dashed #475569;
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 95px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.bucket-box.active-bucket {
+  border-color: #f59e0b;
+  background: #263349;
+}
+
+.bucket-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.bucket-chip {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  font-family: monospace;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.bucket-chip.sorted-chip {
+  background: #22c55e;
+  color: #0f172a;
+}
+
+.bucket-title {
+  font-size: 11px;
+  color: #94a3b8;
+  border-top: 1px solid #334155;
+  padding-top: 4px;
+  font-family: monospace;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 18px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.dot-unsorted  { background: #38bdf8; }
+.dot-pivot     { background: #a855f7; }
+.dot-comparing { background: #ef4444; }
+.dot-swapping  { background: #f59e0b; }
+.dot-sorted    { background: #22c55e; }
+
+/* Tablet Breakpoint */
+@media (max-width: 768px) {
+  #bucketContainer {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .controls,
+  .custom-panel {
+    padding: 10px 12px;
+  }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 520px) {
+  .controls select {
+    width: 100%;
+  }
+  .controls button {
+    flex: 1;
+  }
+  .custom-panel input[type="text"] {
+    width: 100%;
+    max-width: 100%;
+  }
+  .custom-panel button {
+    width: 100%;
+  }
+  .chart-playback button {
+    flex: 1;
+  }
+  .speed-box {
+    width: 100%;
+    justify-content: center;
+  }
+  #bucketContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
